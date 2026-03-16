@@ -1,8 +1,8 @@
 # Why I Built My Own Unlimited Audio & Video Transcriber
 
-We've all been there. You have a massive audio file—a two-hour interview, a long lecture, or a recorded meeting—and you just need it converted to text. 
+We've all been there. You have a massive audio file—a two-hour interview, a long lecture, or a recorded meeting—and you just need it converted to text.
 
-You do a quick search for "free audio to text transcriber" and find dozens of online tools. But there's a catch. Once you upload your file, you're hit with a paywall: *"File size exceeds limit"* or *"Upgrade to pro to transcribe more than 60 minutes."* 
+You do a quick search for "free audio to text transcriber" and find dozens of online tools. But there's a catch. Once you upload your file, you're hit with a paywall: *"File size exceeds limit"* or *"Upgrade to pro to transcribe more than 60 minutes."*
 
 I recently ran into this exact problem. I needed a reliable video and audio transcriber that didn't complain when I threw a massive, multi-hour file at it. After hitting limits on almost every online service, I realized the best solution wasn't to pay for a subscription I'd rarely use—it was to build it myself.
 
@@ -33,7 +33,7 @@ st.title("🎙️ Audio & Video Transcriber")
 st.write("Upload a file to convert speech to text.")
 
 uploaded_file = st.file_uploader(
-    "Choose a file", 
+    "Choose a file",
     type=["mp3", "wav", "m4a", "mp4", "mov", "avi"]
 )
 ```
@@ -47,7 +47,7 @@ if suffix.lower() in [".mp4", ".mov", ".avi"]:
     st.text("Processing video... extracting audio.")
     video = VideoFileClip(input_path)
     audio_path = input_path.replace(suffix, ".mp3")
-    
+
     # Access audio and write it to a temp file
     video.audio.write_audiofile(audio_path, logger=None)
     processing_path = audio_path
@@ -55,9 +55,9 @@ if suffix.lower() in [".mp4", ".mov", ".avi"]:
 ```
 
 ### 3. GPU-Accelerated Transcription
-The heavy lifting is done by **Whisper**. I opted to use the `base` model, which provides a fantastic balance between transcription speed and accuracy. 
+The heavy lifting is done by **Whisper**. I opted to use the `base` model, which provides a fantastic balance between transcription speed and accuracy.
 
-Because Whisper runs locally on my machine utilizing PyTorch and my NVIDIA GPU via CUDA, **there are no time limits**. I can feed it a 3-hour podcast, and it will methodically transcribe the entire thing without ever asking me for a credit card. 
+Because Whisper runs locally on my machine utilizing PyTorch and my NVIDIA GPU via CUDA, **there are no time limits**. I can feed it a 3-hour podcast, and it will methodically transcribe the entire thing without ever asking me for a credit card.
 
 To make the app snappy and avoid reloading massive AI weights on every action, I used Streamlit's `@st.cache_resource` decorator:
 
@@ -96,10 +96,12 @@ with open(docx_file, "rb") as f:
 
 ## The Result
 
-In less than 100 lines of Python code, I built a fully functional, local web app that solves a very real, very annoying problem. 
+In less than 100 lines of Python code, I built a fully functional, local web app that solves a very real, very annoying problem.
 
 **No file size limits. No hidden paywalls. Total privacy. Blazing fast GPU inference.**
 
-Building your own tools to solve personal bottlenecks is one of the most rewarding parts of knowing how to code. If you find yourself fighting against the limitations of "free" online software, take a step back and ask yourself: *"Could I just build this?"* 
+Building your own tools to solve personal bottlenecks is one of the most rewarding parts of knowing how to code. If you find yourself fighting against the limitations of "free" online software, take a step back and ask yourself: *"Could I just build this?"*
 
 Chances are, with modern libraries and a spare afternoon, you entirely can.
+
+Code can be found here: https://github.com/reyesvicente/audio-to-text
