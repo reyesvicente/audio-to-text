@@ -40,7 +40,7 @@ def save_as_pdf(text, filename):
 st.title("🎙️ Audio & Video Transcriber")
 st.write("Upload a file to convert speech to text.")
 
-uploaded_file = st.file_uploader("Choose a file", type=["mp3", "wav", "m4a", "mp4", "mov", "avi"])
+uploaded_file = st.file_uploader("Choose a file", type=["mp3", "wav", "m4a", "aac", "mp4", "mov", "avi"])
 
 if uploaded_file is not None:
     # Save uploaded file to a temporary location
