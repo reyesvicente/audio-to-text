@@ -16,9 +16,9 @@ def load_model():
 
 model = load_model()
 
-def transcribe_file(file_path):
+def transcribe_file(file_path, language=None):
     with st.spinner("Transcribing... This may take a few minutes."):
-        result = model.transcribe(file_path)
+        result = model.transcribe(file_path, language=language)
     return result['text']
 
 def save_as_docx(text, filename):
@@ -41,6 +41,13 @@ def save_as_pdf(text, filename):
 # UI Layout
 st.title("🎙️ Audio & Video Transcriber")
 st.write("Upload a file to convert speech to text.")
+
+LANGUAGES = {"Auto-detect": None, "English": "en", "Filipino": "tl"}
+language_choice = st.selectbox(
+    "Language spoken in the file",
+    list(LANGUAGES.keys()),
+    help="Locking the language prevents Whisper from randomly switching scripts mid-transcription on mixed-language (e.g. Taglish) audio.",
+)
 
 uploaded_file = st.file_uploader("Choose a file", type=["mp3", "wav", "m4a", "aac", "mp4", "mov", "avi"])
 
@@ -69,7 +76,7 @@ if uploaded_file is not None:
     # Transcription Button
     if st.button("Start Transcription"):
         try:
-            transcript = transcribe_file(processing_path)
+            transcript = transcribe_file(processing_path, language=LANGUAGES[language_choice])
             st.subheader("Transcription Preview")
             st.write(transcript[:1000] + ("..." if len(transcript) > 1000 else ""))
 
