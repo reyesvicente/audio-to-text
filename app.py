@@ -6,6 +6,8 @@ from docx import Document
 from fpdf import FPDF
 import tempfile
 
+st.set_page_config(page_title="Audio to Text")
+
 # Initialize Whisper model
 @st.cache_resource
 def load_model():
@@ -15,8 +17,8 @@ def load_model():
 model = load_model()
 
 def transcribe_file(file_path):
-    st.info("Transcribing... This may take a few minutes.")
-    result = model.transcribe(file_path)
+    with st.spinner("Transcribing... This may take a few minutes."):
+        result = model.transcribe(file_path)
     return result['text']
 
 def save_as_docx(text, filename):
