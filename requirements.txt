@@ -49,7 +49,7 @@ nvidia-nvtx-cu12==12.8.90
 openai-whisper==20250625
 packaging==26.0
 pandas==2.3.3
-pillow==11.3.0
+pillow==12.2.0
 proglog==0.1.12
 protobuf==6.33.5
 pyarrow==23.0.1
